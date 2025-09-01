@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ficha Médica - Ingreso de Pacientes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="container header-glitch">
+    <h1 data-text="Ficha Médica — Ingreso de Pacientes">Ficha Médica — Ingreso de Pacientes</h1>
+    <p class="subtitle">Aplicación de ejemplo (SPA) — Validación completa, búsqueda y exportación</p>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <h2>Formulario</h2>
+      <form id="fichaForm" novalidate>
+        <div class="grid-2">
+          <div class="field">
+            <label for="rut">RUT*</label>
+            <input id="rut" name="rut" type="text" placeholder="12.345.678-5" required />
+            <small class="hint">Formato válido y dígito verificador correcto.</small>
+          </div>
+
+          <div class="field">
+            <label for="nombres">Nombres*</label>
+            <input id="nombres" name="nombres" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="apellidos">Apellidos*</label>
+            <input id="apellidos" name="apellidos" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="direccion">Dirección*</label>
+            <input id="direccion" name="direccion" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="ciudad">Ciudad*</label>
+            <input id="ciudad" name="ciudad" type="text" required />
+          </div>
+
+          <div class="field">
+            <label for="telefono">Teléfono*</label>
+            <input id="telefono" name="telefono" type="tel" placeholder="+56 9 1234 5678" required />
+            <small class="hint">Sólo números, 9–12 dígitos (puede incluir +).</small>
+          </div>
+
+          <div class="field">
+            <label for="email">Email*</label>
+            <input id="email" name="email" type="email" placeholder="usuario@dominio.cl" required />
+          </div>
+
+          <div class="field">
+            <label for="fechaNacimiento">Fecha de Nacimiento*</label>
+            <input id="fechaNacimiento" name="fechaNacimiento" type="date" required />
+          </div>
+
+          <div class="field">
+            <label for="estadoCivil">Estado civil*</label>
+            <select id="estadoCivil" name="estadoCivil" required>
+              <option value="">Seleccione…</option>
+              <option>Soltero/a</option>
+              <option>Casado/a</option>
+              <option>Divorciado/a</option>
+              <option>Viudo/a</option>
+              <option>Conviviente civil</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="comentarios">Comentarios</label>
+            <textarea id="comentarios" name="comentarios" rows="3" maxlength="500" placeholder="Antecedentes relevantes… (máx. 500 caracteres)"></textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="btnGuardar" class="btn primary">Guardar</button>
+          <button type="button" id="btnLimpiar" class="btn">Limpiar</button>
+          <button type="button" id="btnCerrar" class="btn danger">Cerrar</button>
+        </div>
+
+        <div id="errorSummary" class="error-summary" hidden>
+          <strong>Por favor corrija los siguientes errores:</strong>
+          <ul id="errorList"></ul>
+        </div>
+        <p class="note">(*) Campos obligatorios</p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Búsqueda y Exportación</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="busquedaApellido">Buscar por apellido</label>
+          <input id="busquedaApellido" type="text" placeholder="Escriba un apellido…" />
+        </div>
+
+        <div class="field">
+          <label for="exportScope">Alcance de exportación</label>
+          <select id="exportScope">
+            <option value="filtered">Sólo resultados filtrados</option>
+            <option value="all">Todos los registros</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="export-controls actions">
+        <button type="button" id="btnExportCSV" class="btn">Exportar CSV</button>
+        <button type="button" id="btnExportPDF" class="btn">Exportar PDF</button>
+      </div>
+
+      <table id="tablaResultados" class="table">
+        <thead>
+          <tr>
+            <th>RUT</th>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>Ciudad</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="6" class="muted">No hay resultados.</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Tip: haga clic en un resultado para cargarlo en el formulario.</p>
+    </section>
+  </main>
+
+  <footer class="container muted small">
+    <p>Demostración académica — Ficha Médica (LocalStorage). © 2025</p>
+  </footer>
+
+  <dialog id="dialogCerrar">
+    <h3>¿Desea cerrar la aplicación?</h3>
+    <p>Si esta pestaña no se cerrara automáticamente, la aplicación se ocultará.</p>
+    <div class="actions">
+      <button class="btn" id="btnCancelarCerrar">Cancelar</button>
+      <button class="btn danger" id="btnConfirmarCerrar">Cerrar</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
